@@ -37,9 +37,7 @@
   <button id="btnInstalar" class="btn btn-install">📲 Instalar App no Aparelho</button>
   <a id="btnAbrir" href="https://google.com" class="btn">Abrir Sistema Agora →</a>
 
-  <script>
-    const urlApp = "https://google.com";
-
+    <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -57,14 +55,15 @@
       const { outcome } = await eventoInstall.userChoice;
       if (outcome === 'accepted') {
         document.getElementById('btnInstalar').style.display = 'none';
-        window.location.replace(urlApp);
       }
     });
 
-    // Se ja estiver aberto pelo icone instalado na tela inicial, abre o sistema direto
     if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-      window.location.replace(urlApp);
+      setTimeout(() => {
+        document.getElementById('btnAbrir').click();
+      }, 300);
     }
   </script>
+
 </body>
 </html>
