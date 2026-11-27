@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Relatório de Despesas Evex</title>
 
-  <!-- Configuracao PWA: Icone e Tela Cheia Automatica -->
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icone.png">
   <link rel="apple-touch-icon" href="./icone.png">
@@ -44,11 +43,8 @@
   </div>
 
   <script>
-    // Registra Service Worker minimo para habilitar o botao nativo "Instalar App" no Chrome/Android/PC
     if ('serviceWorker' in navigator) {
-      const swCode = "self.addEventListener('fetch', function(e) {});";
-      const blob = new Blob([swCode], { type: 'application/javascript' });
-      navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
     let eventoInstall;
