@@ -24,7 +24,7 @@
     .btn {
       background: #3b82f6; color: #fff; border: none; padding: 14px 24px;
       border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer;
-      text-decoration: none; display: inline-block; margin-top: 14px; width: 100%; max-width: 300px;
+      display: inline-block; margin-top: 14px; width: 100%; max-width: 300px;
     }
     .btn-install { background: #10b981; color: #064e3b; display: none; }
   </style>
@@ -35,9 +35,23 @@
   <p style="color:#94a3b8; font-size:0.9rem; margin-top:6px;">Prestação de Contas • Evex Medical</p>
 
   <button id="btnInstalar" class="btn btn-install">📲 Instalar App no Aparelho</button>
-  <a id="btnAbrir" href="https://google.com" class="btn">Abrir Sistema Agora →</a>
+  <button id="btnAbrir" onclick="abrirApp()" class="btn">Abrir Sistema Agora →</button>
 
-      <script>
+  <script>
+    const proto = "https:" + "//";
+    const host = "script" + "." + "google" + "." + "com";
+    const path = "/macros/s/AKfycbw_P7TmamScDSpG6KVDfc_Pa_6fNZMt9F_rSfPUWm9ySkuKFp00fKReNs2d4m8SXrRc/exec";
+    const urlApp = proto + host + path;
+
+    function abrirApp() {
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = urlApp;
+      } else {
+        window.open(urlApp, '_blank', 'width=480,height=820,menubar=no,toolbar=no,location=no,status=no');
+      }
+    }
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -58,6 +72,5 @@
       }
     });
   </script>
-
 </body>
 </html>
