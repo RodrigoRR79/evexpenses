@@ -15,34 +15,31 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #0f172a; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-    iframe { width: 100%; height: 100%; border: none; display: block; }
-    #bannerInstall {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-      background: #1e293b; border: 1px solid #3b82f6; color: #f8fafc;
-      padding: 10px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5); z-index: 9999; width: 92%; max-width: 420px;
+    body {
+      background: #0f172a; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100vh; padding: 20px; text-align: center;
     }
-    #bannerInstall button {
-      background: #3b82f6; color: #fff; border: none; padding: 8px 14px;
-      border-radius: 8px; font-weight: bold; cursor: pointer; white-space: nowrap;
+    .logo { width: 110px; height: 110px; border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); margin-bottom: 18px; }
+    .btn {
+      background: #3b82f6; color: #fff; border: none; padding: 14px 24px;
+      border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer;
+      text-decoration: none; display: inline-block; margin-top: 14px; width: 100%; max-width: 300px;
     }
+    .btn-install { background: #10b981; color: #064e3b; display: none; }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://google.com"
-    allow="camera; microphone; geolocation"
-    allowfullscreen>
-  </iframe>
+  <img src="./icone.png" alt="Evexpenses" class="logo">
+  <h2>Evexpenses</h2>
+  <p style="color:#94a3b8; font-size:0.9rem; margin-top:6px;">Prestação de Contas • Evex Medical</p>
 
-  <div id="bannerInstall">
-    <img src="./icone.png" width="36" height="36" style="border-radius:8px;">
-    <div style="flex:1; font-size:0.82rem;">Instale o <strong>Evexpenses</strong> na sua tela inicial</div>
-    <button id="btnInstalar">Instalar</button>
-  </div>
+  <button id="btnInstalar" class="btn btn-install">📲 Instalar App no Aparelho</button>
+  <a id="btnAbrir" href="https://google.com" class="btn">Abrir Sistema Agora →</a>
 
   <script>
+    const urlApp = "https://google.com";
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -51,15 +48,23 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       eventoInstall = e;
-      document.getElementById('bannerInstall').style.display = 'flex';
+      document.getElementById('btnInstalar').style.display = 'inline-block';
     });
 
     document.getElementById('btnInstalar').addEventListener('click', async () => {
       if (!eventoInstall) return;
       eventoInstall.prompt();
       const { outcome } = await eventoInstall.userChoice;
-      if (outcome === 'accepted') document.getElementById('bannerInstall').style.display = 'none';
+      if (outcome === 'accepted') {
+        document.getElementById('btnInstalar').style.display = 'none';
+        window.location.replace(urlApp);
+      }
     });
+
+    // Se ja estiver aberto pelo icone instalado na tela inicial, abre o sistema direto
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      window.location.replace(urlApp);
+    }
   </script>
 </body>
 </html>
